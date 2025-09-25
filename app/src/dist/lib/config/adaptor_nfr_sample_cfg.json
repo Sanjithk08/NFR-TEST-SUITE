@@ -1,0 +1,35 @@
+{
+  "services": {
+    "adaptor": {
+      "compose_files": {
+        "valid": "/home/pelatro/sites/docker/adaptor/adaptor-compose.yaml",
+        "invalid": "/home/pelatro/sites/docker/adaptor/adaptor-compose-invalid.yaml"
+      }
+    },
+    "cabinet": {
+      "compose_files": {
+        "valid": "/home/pelatro/sites/docker/cabinet/cabinet-compose.yaml"
+      }
+    },
+    "database": {
+      "compose_files": {
+        "valid": "/home/pelatro/sites/docker/db/db-compose.yaml"
+      }
+    },
+    "kafka-adaptor": {
+      "compose_files": {
+        "valid": "/home/pelatro/sites/docker/db/db-compose.yaml"
+      }
+    }
+  },
+  "warm_up": {
+    "period": 30,
+    "count": 2
+  },
+  "file_names": {
+    "valid": "singlefee_1_20250614-0008.csv.gz",
+    "malformed": "cpu_usage.png",
+    "unreadable": "readonly_file.csv.gz",
+    "nonWritable": "locked_file.csv.gz"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "services": {
+    "upstream": {
+      "compose_files": {
+        "valid": "/home/pelatro/sites/docker/stream/up/upstream-compose.yaml",
+        "invalid": "/home/pelatro/sites/docker/stream/up/upstream-compose-invalid.yaml"
+      }
+    },
+    "inStub": {
+      "compose_files": {
+        "valid": "/home/pelatro/sites/docker/stream/up/upstream-compose.yaml"
+      }
+    },
+    "crmStub": {
+      "compose_files": {
+        "valid": "/home/pelatro/sites/docker/stream/up/upstream-compose.yaml"
+      }
+    }
+  },
+  "warm_up": {
+    "period": 60,
+    "count": 1
+  },
+  "input-path": "/home/pelatro/sites/awcc/data/upstream/input",
+  "config_dir": "/home/pelatro/sites/docker/stream/up/app/src/dist/lib/config/dev",
+  "logs_dir": "/home/pelatro/sites/docker/stream/up/logs",
+  "request_scripts": {
+    "valid": "ussd.sh",
+    "invalid": "bad_ussd.sh",
+    "huge": "huge_ussd.sh"
+  }
+}

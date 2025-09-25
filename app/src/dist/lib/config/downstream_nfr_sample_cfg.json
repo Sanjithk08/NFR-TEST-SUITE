@@ -1,0 +1,30 @@
+{
+  "services": {
+    "downstream": {
+      "compose_files": {
+        "valid": "/home/pelatro/sites/docker/stream/down/downstream-compose.yaml",
+        "invalid": "/home/pelatro/sites/docker/stream/down/downstream-compose-invalid.yaml"
+      }
+    },
+    "mock-server": {
+      "compose_files": {
+        "valid": "/home/pelatro/sites/docker/stream/mock/mock-server-docker-compose.yaml"
+      }
+    },
+    "database": {
+      "compose_files": {
+        "valid": "/home/pelatro/sites/docker/db/db-compose.yaml"
+      }
+    }
+  },
+  "warm_up": {
+    "period": 60,
+    "count": 1
+  },
+  "file_names": {
+    "valid": "reward.json",
+    "malformed": "cpu_usage.png",
+    "unreadable": "unreadable.tmp",
+    "nonWritable": "nonwritable.tmp"
+  }
+}

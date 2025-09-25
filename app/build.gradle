@@ -1,0 +1,118 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'io.cucumber:cucumber-java:7.15.0'
+    testImplementation 'io.cucumber:cucumber-junit:7.15.0'
+    testImplementation 'junit:junit:4.13.2'
+
+    implementation 'org.apache.logging.log4j:log4j-api:2.22.0'
+    implementation 'org.apache.logging.log4j:log4j-core:2.22.0'
+    implementation 'org.slf4j:slf4j-simple:1.7.36'
+
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
+    implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.17.2'
+    implementation 'com.google.code.gson:gson:2.11.0'
+
+    implementation 'com.github.docker-java:docker-java:3.2.13'
+
+    implementation 'org.apache.kafka:kafka-streams:2.5.0'
+    implementation 'org.apache.kafka:kafka-clients:0.10.2.1'
+
+    implementation 'org.apache.commons:commons-lang3:3.12.0'
+}
+
+tasks.named('test') {
+    enabled = false
+}
+
+def reportsDir = "$buildDir/reports/cucumber"
+
+tasks.register('adaptorTest', Test) {
+    useJUnit()
+    include '**/AdaptorTestRunner.class'
+
+    systemProperty "config.file", "$projectDir/src/dist/lib/config/adaptor_nfr_sample_cfg.json"
+    systemProperty "gradle.task.name", name
+    systemProperty "cucumber.filter.tags", "@adaptor"
+    systemProperty "cucumber.plugin",
+            "pretty," +
+                    "json:$reportsDir/adaptor/report.json," +
+                    "junit:$reportsDir/adaptor/junit.xml," +
+                    "html:$reportsDir/adaptor/html"
+
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
+    testLogging {
+        events "PASSED", "FAILED", "SKIPPED"
+        showStandardStreams = false
+    }
+
+    reports {
+        junitXml.required = true
+        html.required = true
+        html.outputLocation = file("$buildDir/reports/tests/adaptor")
+    }
+}
+
+tasks.register('downstreamTest', Test) {
+    useJUnit()
+    include '**/DownstreamTestRunner.class'
+
+    systemProperty "config.file", "$projectDir/src/dist/lib/config/downstream_nfr_sample_cfg.json"
+    systemProperty "gradle.task.name", name
+    systemProperty "cucumber.filter.tags", "@downstream"
+    systemProperty "cucumber.plugin",
+            "pretty," +
+                    "json:$reportsDir/downstream/report.json," +
+                    "junit:$reportsDir/downstream/junit.xml," +
+                    "html:$reportsDir/downstream/html"
+
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
+    testLogging {
+        events "PASSED", "FAILED", "SKIPPED"
+        showStandardStreams = false
+    }
+
+    reports {
+        junitXml.required = true
+        html.required = true
+        html.outputLocation = file("$buildDir/reports/tests/downstream")
+    }
+}
+
+tasks.register('upstreamTest', Test) {
+    useJUnit()
+    include '**/UpstreamTestRunner.class'
+
+    systemProperty "config.file", "$projectDir/src/dist/lib/config/upstream_nfr_sample_cfg.json"
+    systemProperty "gradle.task.name", name
+    systemProperty "cucumber.filter.tags", "@upstream"
+    systemProperty "cucumber.plugin",
+            "pretty," +
+                    "json:$reportsDir/upstream/report.json," +
+                    "junit:$reportsDir/upstream/junit.xml," +
+                    "html:$reportsDir/upstream/html"
+
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
+    testLogging {
+        events "PASSED", "FAILED", "SKIPPED"
+        showStandardStreams = false
+    }
+
+    reports {
+        junitXml.required = true
+        html.required = true
+        html.outputLocation = file("$buildDir/reports/tests/upstream")
+    }
+}
