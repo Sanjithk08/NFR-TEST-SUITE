@@ -1,0 +1,28 @@
+{
+  "service": {
+    "name": "upstream-service",
+    "version": "1.0.0",
+    "environment": "test"
+  },
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "name": "upstream_db",
+    "username": "test_user",
+    "password": "test_pass"
+  },
+  "endpoints": {
+    "internal": "http://localhost:8081",
+    "crm": "http://localhost:8082"
+  },
+  "limits": {
+    "maxPayloadSize": 1048576,
+    "maxResponseSize": 2097152,
+    "connectionTimeout": 5000,
+    "requestTimeout": 30000
+  },
+  "retry": {
+    "maxAttempts": 3,
+    "backoffMs": 1000
+  }
+}

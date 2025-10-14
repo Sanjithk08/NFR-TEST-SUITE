@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Upstream Service Non-Functional Requirements" tests="17" skipped="0" failures="0" errors="0" timestamp="2025-10-14T16:05:06" hostname="cursor" time="3060.804">
+  <properties/>
+  <testcase name="Handle invalid null request" classname="Upstream Service Non-Functional Requirements" time="180.48"/>
+  <testcase name="Reject huge payload requests" classname="Upstream Service Non-Functional Requirements" time="180.022"/>
+  <testcase name="Handle internal endpoint unavailability" classname="Upstream Service Non-Functional Requirements" time="180.022"/>
+  <testcase name="Handle external endpoint unavailability" classname="Upstream Service Non-Functional Requirements" time="180.015"/>
+  <testcase name="Handle unexpected internal response format" classname="Upstream Service Non-Functional Requirements" time="180.013"/>
+  <testcase name="Handle unexpected external response format" classname="Upstream Service Non-Functional Requirements" time="180.011"/>
+  <testcase name="Handle oversized response from endpoints" classname="Upstream Service Non-Functional Requirements" time="180.011"/>
+  <testcase name="Handle database connection failure during cache initialization" classname="Upstream Service Non-Functional Requirements" time="180.027"/>
+  <testcase name="Handle database connection failure during transaction" classname="Upstream Service Non-Functional Requirements" time="180.018"/>
+  <testcase name="Handle invalid configuration at startup" classname="Upstream Service Non-Functional Requirements" time="180.025"/>
+  <testcase name="Handle invalid configuration update at runtime" classname="Upstream Service Non-Functional Requirements" time="180.025"/>
+  <testcase name="Maintain stable connection pool under load" classname="Upstream Service Non-Functional Requirements" time="180.017"/>
+  <testcase name="Handle missing configured paths" classname="Upstream Service Non-Functional Requirements" time="180.03"/>
+  <testcase name="Handle disk full for debug records" classname="Upstream Service Non-Functional Requirements" time="180.039"/>
+  <testcase name="Handle disk full for reward records" classname="Upstream Service Non-Functional Requirements" time="180.023"/>
+  <testcase name="Recover after endpoint becomes available" classname="Upstream Service Non-Functional Requirements" time="180.015"/>
+  <testcase name="Handle external system unavailability" classname="Upstream Service Non-Functional Requirements" time="180.009"/>
+  <system-out><![CDATA[
+@upstream @error_handling @smoke
+Scenario: Handle invalid null request                           # src/test/resources/features/upstream/upstream_nfr.feature:10
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  When I send a null request                                    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendNullRequest()
+  Then the system should log "Error while handling: null"       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theSystemShouldLog(java.lang.String)
+  And the system should throw NullPointerException              # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theSystemShouldThrowNullPointerException()
+  And continue processing next valid requests                   # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.continueProcessingNextValidRequests()
+16:06:06.950 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:07:06.953 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:08:06.954 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @error_handling
+Scenario: Reject huge payload requests                          # src/test/resources/features/upstream/upstream_nfr.feature:17
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  When I send a request with payload size exceeding limit       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendRequestWithPayloadSizeExceedingLimit()
+  Then the system should log "Payload size exceeds limit"       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theSystemShouldLog(java.lang.String)
+  And continue processing next valid requests                   # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.continueProcessingNextValidRequests()
+16:09:06.973 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:10:06.975 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:11:06.978 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @endpoint_failure @smoke
+Scenario: Handle internal endpoint unavailability                  # src/test/resources/features/upstream/upstream_nfr.feature:23
+  Given upstream service is running with valid configuration       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                                # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given the internal endpoint "in-stub" is not available           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.stopEndpoint(java.lang.String)
+  When I send a valid request                                      # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendValidRequest()
+  Then the system should return "503 Service Unavailable" response # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyResponse(java.lang.String)
+  And log "Internal endpoint unavailable"                          # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.log(java.lang.String)
+16:12:07.001 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:13:07.002 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:14:07.003 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @endpoint_failure
+Scenario: Handle external endpoint unavailability                  # src/test/resources/features/upstream/upstream_nfr.feature:30
+  Given upstream service is running with valid configuration       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                                # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given the external endpoint "crm-stub" is not available          # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theExternalEndpointIsNotAvailable(java.lang.String)
+  When I send a valid request                                      # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendValidRequest()
+  Then the system should return "503 Service Unavailable" response # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyResponse(java.lang.String)
+  And log "CRM endpoint unavailable"                               # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.log(java.lang.String)
+  And specify which endpoint has the problem                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyEndpointSpecified()
+16:15:07.017 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:16:07.018 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:17:07.019 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @response_validation
+Scenario: Handle unexpected internal response format            # src/test/resources/features/upstream/upstream_nfr.feature:38
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given the internal endpoint returns malformed response        # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.configureMalformedInternalResponse()
+  When I send a valid request                                   # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendValidRequest()
+  Then the system should reject the request                     # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theSystemShouldRejectTheRequest()
+  And log "Invalid response format from internal endpoint"      # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.log(java.lang.String)
+16:18:07.029 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:19:07.030 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:20:07.031 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @response_validation
+Scenario: Handle unexpected external response format            # src/test/resources/features/upstream/upstream_nfr.feature:45
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given the external endpoint returns malformed response        # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.configureMalformedExternalResponse()
+  When I send a valid request                                   # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendValidRequest()
+  Then the system should reject the request                     # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theSystemShouldRejectTheRequest()
+  And log "Invalid response format from CRM endpoint"           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.log(java.lang.String)
+16:21:07.041 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:22:07.041 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:23:07.042 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @response_validation
+Scenario: Handle oversized response from endpoints              # src/test/resources/features/upstream/upstream_nfr.feature:52
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given an endpoint returns response exceeding size limit       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.configureOversizedResponse()
+  When I send a valid request                                   # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendValidRequest()
+  Then the system should reject the request                     # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theSystemShouldRejectTheRequest()
+  And log "Response size exceeds limit"                         # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.log(java.lang.String)
+16:24:07.052 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:25:07.052 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:26:07.053 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @database @smoke
+Scenario: Handle database connection failure during cache initialization # src/test/resources/features/upstream/upstream_nfr.feature:59
+  Given upstream service is running with valid configuration             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                                      # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation          # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given database is unavailable during startup                           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.simulateDbStartupFailure()
+  When upstream service starts                                           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.startUpstreamService()
+  Then it should retry connection 3 times                                # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyConnectionRetries(int)
+  And shutdown gracefully if connection fails                            # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyGracefulShutdown()
+  And log "database connection retries exhausted"                        # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.log(java.lang.String)
+16:27:07.076 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:28:07.077 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:29:07.078 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @database
+Scenario: Handle database connection failure during transaction # src/test/resources/features/upstream/upstream_nfr.feature:67
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given database becomes unavailable during operation           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseBecomesUnavailableDuringOperation()
+  When processing a transaction                                 # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.processingATransaction()
+  Then it should retry connection 3 times                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyConnectionRetries(int)
+  And shutdown gracefully if connection fails                   # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyGracefulShutdown()
+  And log "initiating graceful shutdown"                        # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.log(java.lang.String)
+16:30:07.095 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:31:07.096 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:32:07.097 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @configuration @smoke
+Scenario: Handle invalid configuration at startup               # src/test/resources/features/upstream/upstream_nfr.feature:75
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given configuration file has missing required fields          # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.configurationFileHasMissingRequiredFields()
+  When upstream service starts                                  # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.startUpstreamService()
+  Then it should not start                                      # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldNotStart()
+  And display descriptive error about missing fields            # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.displayDescriptiveErrorAboutMissingFields()
+16:33:07.112 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:34:07.114 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:35:07.117 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @configuration
+Scenario: Handle invalid configuration update at runtime        # src/test/resources/features/upstream/upstream_nfr.feature:82
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given an invalid configuration update is received             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.anInvalidConfigurationUpdateIsReceived()
+  When processing the update                                    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.processingTheUpdate()
+  Then it should fallback to previous valid configuration       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldFallbackToPreviousValidConfiguration()
+  And continue processing                                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.continueProcessing()
+  And log "reverting to previous configuration"                 # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.log(java.lang.String)
+16:36:07.145 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:37:07.146 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:38:07.147 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @connection_management
+Scenario: Maintain stable connection pool under load                   # src/test/resources/features/upstream/upstream_nfr.feature:90
+  Given upstream service is running with valid configuration           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                                    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation        # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  When processing 100 consecutive requests                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.processingConsecutiveRequests(int)
+  Then the number of open connections should not increase continuously # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theNumberOfOpenConnectionsShouldNotIncreaseContinuously()
+  And should remain below 20 connections                               # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.shouldRemainBelowConnections(int)
+16:39:07.162 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:40:07.163 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:41:07.164 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @resource_management
+Scenario: Handle missing configured paths                       # src/test/resources/features/upstream/upstream_nfr.feature:96
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given required directories do not exist                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.requiredDirectoriesDoNotExist()
+  When upstream service starts                                  # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.startUpstreamService()
+  Then it should create missing directories                     # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldCreateMissingDirectories()
+  And continue processing                                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.continueProcessing()
+  And log "created missing directory"                           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.log(java.lang.String)
+16:42:07.177 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:43:07.179 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:44:07.183 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @disk_failure @smoke
+Scenario: Handle disk full for debug records                    # src/test/resources/features/upstream/upstream_nfr.feature:104
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given disk is full                                            # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.diskIsFull()
+  When writing debug record                                     # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.writingDebugRecord()
+  Then it should log "No space left on device"                  # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldLog(java.lang.String)
+  And continue processing                                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.continueProcessing()
+  And skip the debug record                                     # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.skipTheDebugRecord()
+16:45:07.228 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:46:07.231 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:47:07.232 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @disk_failure
+Scenario: Handle disk full for reward records                   # src/test/resources/features/upstream/upstream_nfr.feature:112
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given disk is full                                            # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.diskIsFull()
+  When writing reward record                                    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.writingRewardRecord()
+  Then it should log "No space left on device"                  # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldLog(java.lang.String)
+  And initiate graceful shutdown                                # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.initiateGracefulShutdown()
+  And log "initiating shutdown due to disk full"                # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.log(java.lang.String)
+16:48:07.256 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:49:07.257 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:50:07.257 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @recovery @smoke
+Scenario: Recover after endpoint becomes available                       # src/test/resources/features/upstream/upstream_nfr.feature:120
+  Given upstream service is running with valid configuration             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                                      # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation          # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given endpoint was unavailable                                         # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.endpointWasUnavailable()
+  And later becomes available                                            # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.laterBecomesAvailable()
+  When sending requests during downtime                                  # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendingRequestsDuringDowntime()
+  Then it should reject requests with "503 Service Unavailable"          # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldRejectRequestsWith(java.lang.String)
+  And when endpoint is available It should process new requests normally # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.whenEndpointIsAvailableItShouldProcessNewRequestsNormally()
+16:51:07.270 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:52:07.271 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:53:07.272 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+
+@upstream @external_system
+Scenario: Handle external system unavailability                 # src/test/resources/features/upstream/upstream_nfr.feature:128
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given external system is not responding                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.externalSystemIsNotResponding()
+  When sending requests                                         # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendingRequests()
+  Then it should log "Connection refused"                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldLog(java.lang.String)
+  And continue processing next requests                         # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.continueProcessingNextRequests()
+16:54:07.282 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'AWSP service stopped' not found in 'awsp' logs after 1 attempts
+16:55:07.283 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'IN Stub stopped' not found in 'in-stub' logs after 1 attempts
+16:56:07.284 [Test worker] ERROR com.pelatro.nfr.test.suit.util.upstream.UpstreamWarmupUtil - Timeout: 'CRM Stub stopped' not found in 'crm-stub' logs after 1 attempts
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
