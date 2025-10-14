@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="3,361.718" tests="18" skipped="0" failures="11" errors="0">
+<testcase classname="Adaptor &amp; Cabinet NFR" name="Cabinet not available at start" time="0.636">
+<failure type="io.cucumber.core.exception.CucumberException" message="Failed to instantiate class com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps">
+<![CDATA[io.cucumber.core.exception.CucumberException: Failed to instantiate class com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps
+	at io.cucumber.core.backend.DefaultObjectFactory.cacheNewInstance(DefaultObjectFactory.java:67)
+	at io.cucumber.core.backend.DefaultObjectFactory.getInstance(DefaultObjectFactory.java:45)
+	at io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)
+	at io.cucumber.java.JavaHookDefinition.execute(JavaHookDefinition.java:64)
+	at io.cucumber.core.runner.CoreHookDefinition.execute(CoreHookDefinition.java:46)
+	at io.cucumber.core.runner.HookDefinitionMatch.runStep(HookDefinitionMatch.java:21)
+	at io.cucumber.core.runner.ExecutionMode$1.execute(ExecutionMode.java:10)
+	at io.cucumber.core.runner.TestStep.executeStep(TestStep.java:84)
+	at io.cucumber.core.runner.TestStep.run(TestStep.java:56)
+	at io.cucumber.core.runner.TestCase.run(TestCase.java:78)
+	at io.cucumber.core.runner.Runner.runPickle(Runner.java:75)
+	at io.cucumber.junit.PickleRunners$NoStepDescriptions.lambda$run$0(PickleRunners.java:151)
+	at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:137)
+	at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+	at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:137)
+	at io.cucumber.junit.PickleRunners$NoStepDescriptions.run(PickleRunners.java:148)
+	at io.cucumber.junit.FeatureRunner.runChild(FeatureRunner.java:144)
+	at io.cucumber.junit.FeatureRunner.runChild(FeatureRunner.java:28)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at io.cucumber.junit.FeatureRunner.run(FeatureRunner.java:137)
+	at io.cucumber.junit.Cucumber.runChild(Cucumber.java:196)
+	at io.cucumber.junit.Cucumber.runChild(Cucumber.java:89)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runFeatures$6(CucumberExecutionContext.java:148)
+	at io.cucumber.core.runtime.CucumberExecutionContext.execute(CucumberExecutionContext.java:163)
+	at io.cucumber.core.runtime.CucumberExecutionContext.runFeatures(CucumberExecutionContext.java:146)
+	at io.cucumber.junit.Cucumber$StartAndFinishTestRun.evaluate(Cucumber.java:226)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestClassExecutor.runTestClass(JUnitTestClassExecutor.java:112)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestClassExecutor.execute(JUnitTestClassExecutor.java:58)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestClassExecutor.execute(JUnitTestClassExecutor.java:40)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestClassProcessor.processTestClass(AbstractJUnitTestClassProcessor.java:60)
+	at org.gradle.api.internal.tasks.testing.SuiteTestClassProcessor.processTestClass(SuiteTestClassProcessor.java:52)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:36)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:24)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:94)
+	at jdk.proxy1/jdk.proxy1.$Proxy2.processTestClass(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:176)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:129)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:100)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:60)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:119)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:66)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at io.cucumber.core.backend.DefaultObjectFactory.cacheNewInstance(DefaultObjectFactory.java:53)
+	... 59 more
+Caused by: java.lang.IllegalStateException: Mandatory adaptor input/touch/output volumes not found in docker-compose files.
+	at com.pelatro.nfr.test.suit.docker.AdaptorDockerComposeParser.validateMandatoryDirs(AdaptorDockerComposeParser.java:124)
+	at com.pelatro.nfr.test.suit.docker.AdaptorDockerComposeParser.enrichConfigWithCompose(AdaptorDockerComposeParser.java:46)
+	at com.pelatro.nfr.test.suit.config.GlobalConfig.getConfig(GlobalConfig.java:27)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.<init>(AdaptorCabinetNFRSteps.java:26)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 62 more
+]]>
+</failure>
+<system-out><![CDATA[
+Given the cabinet service is not running....................................skipped
+When the adaptor is started with "valid" input..............................skipped
+Then the adaptor should not start...........................................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="Cabinet shuts down during run" time="240.074">
+<failure type="java.lang.NullPointerException" message="Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null">
+<![CDATA[java.lang.NullPointerException: Cannot invoke "java.lang.CharSequence.toString()" because "s" is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully(AdaptorCabinetNFRSteps.java:190)
+	at ✽.the adaptor should retry and shutdown gracefully(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:13)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the cabinet service is running........................................passed
+When the adaptor is started with "valid" input..............................passed
+And the cabinet shuts down during operation.................................passed
+Then the adaptor should retry and shutdown gracefully.......................failed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="One Cabinet (HA) instance shuts down" time="180.047">
+<failure type="java.lang.NullPointerException" message="Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null">
+<![CDATA[java.lang.NullPointerException: Cannot invoke "java.lang.CharSequence.toString()" because "s" is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldContinueProcessing(AdaptorCabinetNFRSteps.java:195)
+	at ✽.the adaptor should continue processing(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:19)
+]]>
+</failure>
+<system-out><![CDATA[
+Given multiple HA cabinet instances are running.............................passed
+When the adaptor is started with "valid" input..............................passed
+And one cabinet instance shuts down.........................................passed
+Then the adaptor should continue processing.................................failed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="All Cabinet (HA) instances shut down" time="240.052">
+<failure type="java.lang.NullPointerException" message="Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null">
+<![CDATA[java.lang.NullPointerException: Cannot invoke "java.lang.CharSequence.toString()" because "s" is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully(AdaptorCabinetNFRSteps.java:190)
+	at ✽.the adaptor should retry and shutdown gracefully(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:25)
+]]>
+</failure>
+<system-out><![CDATA[
+Given multiple HA cabinet instances are running.............................passed
+When the adaptor is started with "valid" input..............................passed
+And all cabinet instances shut down.........................................passed
+Then the adaptor should retry and shutdown gracefully.......................failed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="Cabinet accepts but does not respond" time="240.059">
+<failure type="java.lang.NullPointerException" message="Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null">
+<![CDATA[java.lang.NullPointerException: Cannot invoke "java.lang.CharSequence.toString()" because "s" is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully(AdaptorCabinetNFRSteps.java:190)
+	at ✽.the adaptor should retry and shutdown gracefully(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:31)
+]]>
+</failure>
+<system-out><![CDATA[
+Given cabinet is running and reachable......................................passed
+When the adaptor is started with "valid" input..............................passed
+And cabinet accepts request but hangs.......................................passed
+Then the adaptor should retry and shutdown gracefully.......................failed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="A Cabinet (HA) instance hangs" time="180.04">
+<system-out><![CDATA[
+Given multiple HA cabinet instances are running.............................passed
+When the adaptor is started with "valid" input..............................passed
+And one instance accepts request but does not respond.......................passed
+Then the adaptor should switch to another instance..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="All Cabinet (HA) instances hang" time="240.051">
+<failure type="java.lang.NullPointerException" message="Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null">
+<![CDATA[java.lang.NullPointerException: Cannot invoke "java.lang.CharSequence.toString()" because "s" is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully(AdaptorCabinetNFRSteps.java:190)
+	at ✽.the adaptor should retry and shutdown gracefully(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:43)
+]]>
+</failure>
+<system-out><![CDATA[
+Given multiple HA cabinet instances are running.............................passed
+When the adaptor is started with "valid" input..............................passed
+And all instances accept request but hang...................................passed
+Then the adaptor should retry and shutdown gracefully.......................failed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="Valid file is processed" time="180.052">
+<failure type="java.lang.NullPointerException" message="Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null">
+<![CDATA[java.lang.NullPointerException: Cannot invoke "java.lang.CharSequence.toString()" because "s" is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldContinueProcessing(AdaptorCabinetNFRSteps.java:195)
+	at ✽.the adaptor should continue processing(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:49)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the cabinet service is running........................................passed
+When the adaptor is started with "valid" input..............................passed
+Then the adaptor should continue processing.................................failed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="Invalid files are rejected - Example #1.1" time="180.059">
+<system-out><![CDATA[
+Given the cabinet service is running........................................passed
+When the adaptor is started with "malformed" input..........................passed
+Then the adaptor should reject the "malformed" file.........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="Invalid files are rejected - Example #1.2" time="180.043">
+<system-out><![CDATA[
+Given the cabinet service is running........................................passed
+When the adaptor is started with "unreadable" input.........................passed
+Then the adaptor should reject the "unreadable" file........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="Invalid files are rejected - Example #1.3" time="180.039">
+<system-out><![CDATA[
+Given the cabinet service is running........................................passed
+When the adaptor is started with "nonWritable" input........................passed
+Then the adaptor should reject the "nonWritable" file.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="Bad data arrives via files" time="60.024">
+<system-out><![CDATA[
+Given the cabinet service is running........................................passed
+When bad data arrives via files.............................................passed
+Then the adaptor should log the rejected file and continue..................passed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="Bad data arrives via queues" time="120.031">
+<system-out><![CDATA[
+Given the cabinet service is running........................................passed
+When bad data arrives via queues............................................passed
+Then the adaptor should shutdown gracefully.................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="Invalid configuration at startup" time="180.052">
+<failure type="java.lang.NullPointerException">
+<![CDATA[java.lang.NullPointerException
+]]>
+</failure>
+<system-out><![CDATA[
+Given the cabinet service is not running....................................passed
+When the adaptor is started with "invalidConfig" input......................passed
+Then the adaptor should not start...........................................failed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="Invalid configuration at runtime" time="180.041">
+<failure type="java.lang.NullPointerException">
+<![CDATA[java.lang.NullPointerException
+]]>
+</failure>
+<system-out><![CDATA[
+Given the cabinet service is running........................................passed
+When the adaptor is started with "valid" input..............................passed
+And invalid configuration is applied dynamically............................passed
+Then the adaptor should continue processing.................................failed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="Kafka stream shuts down" time="240.053">
+<failure type="java.lang.NullPointerException">
+<![CDATA[java.lang.NullPointerException
+]]>
+</failure>
+<system-out><![CDATA[
+Given cabinet is running and reachable......................................passed
+When the adaptor is started with "valid" input..............................passed
+And the stream crashes......................................................passed
+Then the adaptor should retry and shutdown gracefully.......................failed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="DB connection is lost" time="300.066">
+<failure type="java.lang.NullPointerException">
+<![CDATA[java.lang.NullPointerException
+]]>
+</failure>
+<system-out><![CDATA[
+Given cabinet is connected to the database..................................passed
+When the adaptor is started with "valid" input..............................passed
+And DB connection drops.....................................................passed
+Then the adaptor should retry and shutdown gracefully.......................failed
+]]></system-out>
+</testcase>
+<testcase classname="Adaptor &amp; Cabinet NFR" name="Disk full condition" time="240.043">
+<system-out><![CDATA[
+Given cabinet is running and reachable......................................passed
+When the adaptor is started with "valid" input..............................passed
+And the disk gets full......................................................passed
+Then the adaptor should shutdown gracefully.................................passed
+]]></system-out>
+</testcase>
+</testsuite>

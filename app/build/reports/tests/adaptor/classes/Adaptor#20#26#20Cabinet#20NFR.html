@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - Class Adaptor &amp; Cabinet NFR</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>Class Adaptor &amp; Cabinet NFR</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/default-package.html">default-package</a> &gt; Adaptor &amp; Cabinet NFR</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">18</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">11</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">56m1.65s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox failures" id="successRate">
+<div class="percent">38%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Failed tests</a>
+</li>
+<li>
+<a href="#tab1">Tests</a>
+</li>
+<li>
+<a href="#tab2">Standard output</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Failed tests</h2>
+<div class="test">
+<a name="All Cabinet (HA) instances hang"></a>
+<h3 class="failures">All Cabinet (HA) instances hang</h3>
+<span class="code">
+<pre>java.lang.NullPointerException: Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully(AdaptorCabinetNFRSteps.java:190)
+	at ✽.the adaptor should retry and shutdown gracefully(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:43)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="All Cabinet (HA) instances shut down"></a>
+<h3 class="failures">All Cabinet (HA) instances shut down</h3>
+<span class="code">
+<pre>java.lang.NullPointerException: Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully(AdaptorCabinetNFRSteps.java:190)
+	at ✽.the adaptor should retry and shutdown gracefully(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:25)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="Cabinet accepts but does not respond"></a>
+<h3 class="failures">Cabinet accepts but does not respond</h3>
+<span class="code">
+<pre>java.lang.NullPointerException: Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully(AdaptorCabinetNFRSteps.java:190)
+	at ✽.the adaptor should retry and shutdown gracefully(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:31)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="Cabinet not available at start"></a>
+<h3 class="failures">Cabinet not available at start</h3>
+<span class="code">
+<pre>io.cucumber.core.exception.CucumberException: Failed to instantiate class com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps
+	at app//io.cucumber.core.backend.DefaultObjectFactory.cacheNewInstance(DefaultObjectFactory.java:67)
+	at app//io.cucumber.core.backend.DefaultObjectFactory.getInstance(DefaultObjectFactory.java:45)
+	at app//io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)
+	at app//io.cucumber.java.JavaHookDefinition.execute(JavaHookDefinition.java:64)
+	at app//io.cucumber.core.runner.CoreHookDefinition.execute(CoreHookDefinition.java:46)
+	at app//io.cucumber.core.runner.HookDefinitionMatch.runStep(HookDefinitionMatch.java:21)
+	at app//io.cucumber.core.runner.ExecutionMode$1.execute(ExecutionMode.java:10)
+	at app//io.cucumber.core.runner.TestStep.executeStep(TestStep.java:84)
+	at app//io.cucumber.core.runner.TestStep.run(TestStep.java:56)
+	at app//io.cucumber.core.runner.TestCase.run(TestCase.java:78)
+	at app//io.cucumber.core.runner.Runner.runPickle(Runner.java:75)
+	at app//io.cucumber.junit.PickleRunners$NoStepDescriptions.lambda$run$0(PickleRunners.java:151)
+	at app//io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:137)
+	at app//io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+	at app//io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:137)
+	at app//io.cucumber.junit.PickleRunners$NoStepDescriptions.run(PickleRunners.java:148)
+	at app//io.cucumber.junit.FeatureRunner.runChild(FeatureRunner.java:144)
+	at app//io.cucumber.junit.FeatureRunner.runChild(FeatureRunner.java:28)
+	at app//org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at app//org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at app//org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at app//org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at app//org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at app//org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at app//org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at app//io.cucumber.junit.FeatureRunner.run(FeatureRunner.java:137)
+	at app//io.cucumber.junit.Cucumber.runChild(Cucumber.java:196)
+	at app//io.cucumber.junit.Cucumber.runChild(Cucumber.java:89)
+	at app//org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at app//org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at app//org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at app//org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at app//org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at app//io.cucumber.core.runtime.CucumberExecutionContext.lambda$runFeatures$6(CucumberExecutionContext.java:148)
+	at app//io.cucumber.core.runtime.CucumberExecutionContext.execute(CucumberExecutionContext.java:163)
+	at app//io.cucumber.core.runtime.CucumberExecutionContext.runFeatures(CucumberExecutionContext.java:146)
+	at app//io.cucumber.junit.Cucumber$StartAndFinishTestRun.evaluate(Cucumber.java:226)
+	at app//org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at app//org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestClassExecutor.runTestClass(JUnitTestClassExecutor.java:112)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestClassExecutor.execute(JUnitTestClassExecutor.java:58)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestClassExecutor.execute(JUnitTestClassExecutor.java:40)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestClassProcessor.processTestClass(AbstractJUnitTestClassProcessor.java:60)
+	at org.gradle.api.internal.tasks.testing.SuiteTestClassProcessor.processTestClass(SuiteTestClassProcessor.java:52)
+	at java.base@21.0.8/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base@21.0.8/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:36)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:24)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:94)
+	at jdk.proxy1/jdk.proxy1.$Proxy2.processTestClass(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:176)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:129)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:100)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:60)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:119)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:66)
+	at app//worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at app//worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at io.cucumber.core.backend.DefaultObjectFactory.cacheNewInstance(DefaultObjectFactory.java:53)
+	... 59 more
+Caused by: java.lang.IllegalStateException: Mandatory adaptor input/touch/output volumes not found in docker-compose files.
+	at com.pelatro.nfr.test.suit.docker.AdaptorDockerComposeParser.validateMandatoryDirs(AdaptorDockerComposeParser.java:124)
+	at com.pelatro.nfr.test.suit.docker.AdaptorDockerComposeParser.enrichConfigWithCompose(AdaptorDockerComposeParser.java:46)
+	at com.pelatro.nfr.test.suit.config.GlobalConfig.getConfig(GlobalConfig.java:27)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.&lt;init&gt;(AdaptorCabinetNFRSteps.java:26)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 62 more
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="Cabinet shuts down during run"></a>
+<h3 class="failures">Cabinet shuts down during run</h3>
+<span class="code">
+<pre>java.lang.NullPointerException: Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully(AdaptorCabinetNFRSteps.java:190)
+	at ✽.the adaptor should retry and shutdown gracefully(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:13)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="DB connection is lost"></a>
+<h3 class="failures">DB connection is lost</h3>
+<span class="code">
+<pre>java.lang.NullPointerException
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="Invalid configuration at runtime"></a>
+<h3 class="failures">Invalid configuration at runtime</h3>
+<span class="code">
+<pre>java.lang.NullPointerException
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="Invalid configuration at startup"></a>
+<h3 class="failures">Invalid configuration at startup</h3>
+<span class="code">
+<pre>java.lang.NullPointerException
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="Kafka stream shuts down"></a>
+<h3 class="failures">Kafka stream shuts down</h3>
+<span class="code">
+<pre>java.lang.NullPointerException
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="One Cabinet (HA) instance shuts down"></a>
+<h3 class="failures">One Cabinet (HA) instance shuts down</h3>
+<span class="code">
+<pre>java.lang.NullPointerException: Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldContinueProcessing(AdaptorCabinetNFRSteps.java:195)
+	at ✽.the adaptor should continue processing(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:19)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="Valid file is processed"></a>
+<h3 class="failures">Valid file is processed</h3>
+<span class="code">
+<pre>java.lang.NullPointerException: Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldContinueProcessing(AdaptorCabinetNFRSteps.java:195)
+	at ✽.the adaptor should continue processing(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:49)
+</pre>
+</span>
+</div>
+</div>
+<div id="tab1" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">A Cabinet (HA) instance hangs</td>
+<td class="success">3m0.04s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">All Cabinet (HA) instances hang</td>
+<td class="failures">4m0.06s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">All Cabinet (HA) instances shut down</td>
+<td class="failures">4m0.06s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">Bad data arrives via files</td>
+<td class="success">1m0.03s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Bad data arrives via queues</td>
+<td class="success">2m0.04s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">Cabinet accepts but does not respond</td>
+<td class="failures">4m0.07s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">Cabinet not available at start</td>
+<td class="failures">0.723s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">Cabinet shuts down during run</td>
+<td class="failures">4m0.09s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">DB connection is lost</td>
+<td class="failures">5m0.07s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">Disk full condition</td>
+<td class="success">4m0.05s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">Invalid configuration at runtime</td>
+<td class="failures">3m0.05s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">Invalid configuration at startup</td>
+<td class="failures">3m0.06s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">Invalid files are rejected #1</td>
+<td class="success">3m0.07s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Invalid files are rejected #2</td>
+<td class="success">3m0.05s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Invalid files are rejected #3</td>
+<td class="success">3m0.04s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">Kafka stream shuts down</td>
+<td class="failures">4m0.06s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">One Cabinet (HA) instance shuts down</td>
+<td class="failures">3m0.06s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="failures">Valid file is processed</td>
+<td class="failures">3m0.06s</td>
+<td class="failures">failed</td>
+</tr>
+</table>
+</div>
+<div id="tab2" class="tab">
+<h2>Standard output</h2>
+<span class="code">
+<pre>
+@adaptor
+Scenario: Cabinet not available at start         # src/test/resources/features/adaptor/adaptor_nfr.feature:4
+      io.cucumber.core.exception.CucumberException: Failed to instantiate class com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps
+	at io.cucumber.core.backend.DefaultObjectFactory.cacheNewInstance(DefaultObjectFactory.java:67)
+	at io.cucumber.core.backend.DefaultObjectFactory.getInstance(DefaultObjectFactory.java:45)
+	at io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)
+	at io.cucumber.java.JavaHookDefinition.execute(JavaHookDefinition.java:64)
+	at io.cucumber.core.runner.CoreHookDefinition.execute(CoreHookDefinition.java:46)
+	at io.cucumber.core.runner.HookDefinitionMatch.runStep(HookDefinitionMatch.java:21)
+	at io.cucumber.core.runner.ExecutionMode$1.execute(ExecutionMode.java:10)
+	at io.cucumber.core.runner.TestStep.executeStep(TestStep.java:84)
+	at io.cucumber.core.runner.TestStep.run(TestStep.java:56)
+	at io.cucumber.core.runner.TestCase.run(TestCase.java:78)
+	at io.cucumber.core.runner.Runner.runPickle(Runner.java:75)
+	at io.cucumber.junit.PickleRunners$NoStepDescriptions.lambda$run$0(PickleRunners.java:151)
+	at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:137)
+	at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+	at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:137)
+	at io.cucumber.junit.PickleRunners$NoStepDescriptions.run(PickleRunners.java:148)
+	at io.cucumber.junit.FeatureRunner.runChild(FeatureRunner.java:144)
+	at io.cucumber.junit.FeatureRunner.runChild(FeatureRunner.java:28)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at io.cucumber.junit.FeatureRunner.run(FeatureRunner.java:137)
+	at io.cucumber.junit.Cucumber.runChild(Cucumber.java:196)
+	at io.cucumber.junit.Cucumber.runChild(Cucumber.java:89)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runFeatures$6(CucumberExecutionContext.java:148)
+	at io.cucumber.core.runtime.CucumberExecutionContext.execute(CucumberExecutionContext.java:163)
+	at io.cucumber.core.runtime.CucumberExecutionContext.runFeatures(CucumberExecutionContext.java:146)
+	at io.cucumber.junit.Cucumber$StartAndFinishTestRun.evaluate(Cucumber.java:226)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestClassExecutor.runTestClass(JUnitTestClassExecutor.java:112)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestClassExecutor.execute(JUnitTestClassExecutor.java:58)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestClassExecutor.execute(JUnitTestClassExecutor.java:40)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestClassProcessor.processTestClass(AbstractJUnitTestClassProcessor.java:60)
+	at org.gradle.api.internal.tasks.testing.SuiteTestClassProcessor.processTestClass(SuiteTestClassProcessor.java:52)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:36)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:24)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:94)
+	at jdk.proxy1/jdk.proxy1.$Proxy2.processTestClass(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:176)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:129)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:100)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:60)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:119)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:66)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at io.cucumber.core.backend.DefaultObjectFactory.cacheNewInstance(DefaultObjectFactory.java:53)
+	... 59 more
+Caused by: java.lang.IllegalStateException: Mandatory adaptor input/touch/output volumes not found in docker-compose files.
+	at com.pelatro.nfr.test.suit.docker.AdaptorDockerComposeParser.validateMandatoryDirs(AdaptorDockerComposeParser.java:124)
+	at com.pelatro.nfr.test.suit.docker.AdaptorDockerComposeParser.enrichConfigWithCompose(AdaptorDockerComposeParser.java:46)
+	at com.pelatro.nfr.test.suit.config.GlobalConfig.getConfig(GlobalConfig.java:27)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.&lt;init&gt;(AdaptorCabinetNFRSteps.java:26)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	... 62 more
+
+  Given the cabinet service is not running       # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetServiceNotRunning()
+  When the adaptor is started with &quot;valid&quot; input # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+  Then the adaptor should not start              # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldNotStart()
+11:43:17.275 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: Cabinet shuts down during run                 # src/test/resources/features/adaptor/adaptor_nfr.feature:9
+11:44:17.326 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+11:44:17.327 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given the cabinet service is running                  # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetServiceIsRunning()
+11:45:17.342 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+11:45:17.342 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: singlefee_1_20250614-0008.csv.gz
+11:46:17.350 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'valid' not found in 'null' logs
+  When the adaptor is started with &quot;valid&quot; input        # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+  And the cabinet shuts down during operation           # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetShutsDownDuringOperation()
+11:47:17.358 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'stopped' not found in 'null' logs
+  Then the adaptor should retry and shutdown gracefully # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully()
+      java.lang.NullPointerException: Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully(AdaptorCabinetNFRSteps.java:190)
+	at ✽.the adaptor should retry and shutdown gracefully(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:13)
+
+11:47:17.373 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: One Cabinet (HA) instance shuts down    # src/test/resources/features/adaptor/adaptor_nfr.feature:15
+11:48:17.393 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+11:48:17.393 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given multiple HA cabinet instances are running # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.multipleHACabinetInstancesRunning()
+11:49:17.407 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+11:49:17.408 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: singlefee_1_20250614-0008.csv.gz
+11:50:17.414 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'valid' not found in 'null' logs
+  When the adaptor is started with &quot;valid&quot; input  # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+  And one cabinet instance shuts down             # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.oneInstanceShutsDown()
+  Then the adaptor should continue processing     # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldContinueProcessing()
+      java.lang.NullPointerException: Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldContinueProcessing(AdaptorCabinetNFRSteps.java:195)
+	at ✽.the adaptor should continue processing(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:19)
+
+11:50:17.428 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: All Cabinet (HA) instances shut down          # src/test/resources/features/adaptor/adaptor_nfr.feature:21
+11:51:17.442 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+11:51:17.442 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given multiple HA cabinet instances are running       # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.multipleHACabinetInstancesRunning()
+11:52:17.453 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+11:52:17.455 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: singlefee_1_20250614-0008.csv.gz
+11:53:17.461 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'valid' not found in 'null' logs
+  When the adaptor is started with &quot;valid&quot; input        # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+  And all cabinet instances shut down                   # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.allInstancesShutDown()
+11:54:17.472 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'stopped' not found in 'null' logs
+  Then the adaptor should retry and shutdown gracefully # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully()
+      java.lang.NullPointerException: Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully(AdaptorCabinetNFRSteps.java:190)
+	at ✽.the adaptor should retry and shutdown gracefully(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:25)
+
+11:54:17.486 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: Cabinet accepts but does not respond          # src/test/resources/features/adaptor/adaptor_nfr.feature:27
+11:55:17.502 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+11:55:17.504 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given cabinet is running and reachable                # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetRunningAndReachable()
+11:56:17.517 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+11:56:17.517 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: singlefee_1_20250614-0008.csv.gz
+11:57:17.527 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'valid' not found in 'null' logs
+  When the adaptor is started with &quot;valid&quot; input        # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+  And cabinet accepts request but hangs                 # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetAcceptsButHangs()
+11:58:17.536 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'stopped' not found in 'null' logs
+  Then the adaptor should retry and shutdown gracefully # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully()
+      java.lang.NullPointerException: Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully(AdaptorCabinetNFRSteps.java:190)
+	at ✽.the adaptor should retry and shutdown gracefully(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:31)
+
+11:58:17.551 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: A Cabinet (HA) instance hangs                 # src/test/resources/features/adaptor/adaptor_nfr.feature:33
+11:59:17.565 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+11:59:17.566 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given multiple HA cabinet instances are running       # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.multipleHACabinetInstancesRunning()
+12:00:17.578 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:00:17.578 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: singlefee_1_20250614-0008.csv.gz
+12:01:17.585 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'valid' not found in 'null' logs
+  When the adaptor is started with &quot;valid&quot; input        # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+  And one instance accepts request but does not respond # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.oneInstanceHangs()
+  Then the adaptor should switch to another instance    # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldSwitchToAnotherInstance()
+12:01:17.596 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: All Cabinet (HA) instances hang               # src/test/resources/features/adaptor/adaptor_nfr.feature:39
+12:02:17.610 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:02:17.610 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given multiple HA cabinet instances are running       # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.multipleHACabinetInstancesRunning()
+12:03:17.621 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:03:17.621 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: singlefee_1_20250614-0008.csv.gz
+12:04:17.628 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'valid' not found in 'null' logs
+  When the adaptor is started with &quot;valid&quot; input        # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+  And all instances accept request but hang             # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.allInstancesHang()
+12:05:17.637 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'stopped' not found in 'null' logs
+  Then the adaptor should retry and shutdown gracefully # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully()
+      java.lang.NullPointerException: Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully(AdaptorCabinetNFRSteps.java:190)
+	at ✽.the adaptor should retry and shutdown gracefully(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:43)
+
+12:05:17.652 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: Valid file is processed                # src/test/resources/features/adaptor/adaptor_nfr.feature:46
+12:06:17.672 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:06:17.673 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given the cabinet service is running           # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetServiceIsRunning()
+12:07:17.686 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:07:17.687 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: singlefee_1_20250614-0008.csv.gz
+12:08:17.696 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'valid' not found in 'null' logs
+  When the adaptor is started with &quot;valid&quot; input # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+  Then the adaptor should continue processing    # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldContinueProcessing()
+      java.lang.NullPointerException: Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.verifyAdaptorStatus(AdaptorCabinetNFRSteps.java:304)
+	at com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldContinueProcessing(AdaptorCabinetNFRSteps.java:195)
+	at ✽.the adaptor should continue processing(file:///workspace/app/src/test/resources/features/adaptor/adaptor_nfr.feature:49)
+
+12:08:17.710 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario Outline: Invalid files are rejected          # src/test/resources/features/adaptor/adaptor_nfr.feature:58
+12:09:17.729 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:09:17.730 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given the cabinet service is running                # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetServiceIsRunning()
+12:10:17.745 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:10:17.745 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: cpu_usage.png
+12:11:17.765 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'malformed' not found in 'null' logs
+  When the adaptor is started with &quot;malformed&quot; input  # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+12:11:17.770 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - FAIL: File 'cpu_usage.png' expected to be rejected but not found in logs.
+  Then the adaptor should reject the &quot;malformed&quot; file # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRejectFile(java.lang.String)
+12:11:17.778 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario Outline: Invalid files are rejected           # src/test/resources/features/adaptor/adaptor_nfr.feature:59
+12:12:17.792 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:12:17.792 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given the cabinet service is running                 # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetServiceIsRunning()
+12:13:17.803 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:13:17.804 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: readonly_file.csv.gz
+12:14:17.811 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'unreadable' not found in 'null' logs
+  When the adaptor is started with &quot;unreadable&quot; input  # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+12:14:17.817 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - FAIL: File 'readonly_file.csv.gz' expected to be rejected but not found in logs.
+  Then the adaptor should reject the &quot;unreadable&quot; file # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRejectFile(java.lang.String)
+12:14:17.824 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario Outline: Invalid files are rejected            # src/test/resources/features/adaptor/adaptor_nfr.feature:60
+12:15:17.837 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:15:17.837 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given the cabinet service is running                  # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetServiceIsRunning()
+12:16:17.849 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:16:17.849 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: locked_file.csv.gz
+12:17:17.857 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'nonWritable' not found in 'null' logs
+  When the adaptor is started with &quot;nonWritable&quot; input  # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+12:17:17.861 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - FAIL: File 'locked_file.csv.gz' expected to be rejected but not found in logs.
+  Then the adaptor should reject the &quot;nonWritable&quot; file # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRejectFile(java.lang.String)
+12:17:17.867 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: Bad data arrives via files                         # src/test/resources/features/adaptor/adaptor_nfr.feature:62
+12:18:17.880 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:18:17.881 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given the cabinet service is running                       # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetServiceIsRunning()
+12:18:17.883 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: cpu_usage.png
+  When bad data arrives via files                            # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.badDataArrivesViaFiles()
+  Then the adaptor should log the rejected file and continue # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldLogRejectedFile()
+12:18:17.894 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: Bad data arrives via queues         # src/test/resources/features/adaptor/adaptor_nfr.feature:67
+12:19:17.909 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:19:17.909 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given the cabinet service is running        # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetServiceIsRunning()
+  When bad data arrives via queues            # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.badDataArrivesViaQueues()
+12:20:17.920 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'stopped' not found in 'null' logs
+  Then the adaptor should shutdown gracefully # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShutdownGracefully()
+12:20:17.929 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: Invalid configuration at startup               # src/test/resources/features/adaptor/adaptor_nfr.feature:73
+12:21:17.947 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:21:17.948 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given the cabinet service is not running               # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetServiceNotRunning()
+12:22:17.965 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:22:17.966 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - No file configured for key: invalidConfig
+12:23:17.974 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'invalidConfig' not found in 'null' logs
+  When the adaptor is started with &quot;invalidConfig&quot; input # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+  Then the adaptor should not start                      # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldNotStart()
+      java.lang.NullPointerException
+
+12:23:17.987 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: Invalid configuration at runtime         # src/test/resources/features/adaptor/adaptor_nfr.feature:78
+12:24:18.001 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:24:18.001 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given the cabinet service is running             # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetServiceIsRunning()
+12:25:18.013 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:25:18.013 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: singlefee_1_20250614-0008.csv.gz
+12:26:18.020 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'valid' not found in 'null' logs
+  When the adaptor is started with &quot;valid&quot; input   # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+12:26:18.021 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+  And invalid configuration is applied dynamically # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.invalidConfigurationApplied()
+  Then the adaptor should continue processing      # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldContinueProcessing()
+      java.lang.NullPointerException
+
+12:26:18.032 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: Kafka stream shuts down                       # src/test/resources/features/adaptor/adaptor_nfr.feature:84
+12:27:18.046 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:27:18.046 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given cabinet is running and reachable                # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetRunningAndReachable()
+12:28:18.060 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:28:18.061 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: singlefee_1_20250614-0008.csv.gz
+12:29:18.069 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'valid' not found in 'null' logs
+  When the adaptor is started with &quot;valid&quot; input        # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+  And the stream crashes                                # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.streamCrashes()
+12:30:18.077 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'stopped' not found in 'null' logs
+  Then the adaptor should retry and shutdown gracefully # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully()
+      java.lang.NullPointerException
+
+12:30:18.088 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: DB connection is lost                         # src/test/resources/features/adaptor/adaptor_nfr.feature:90
+12:31:18.102 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:31:18.103 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given cabinet is connected to the database            # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetConnectedToDB()
+12:32:18.116 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:32:18.116 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: singlefee_1_20250614-0008.csv.gz
+12:33:18.124 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'valid' not found in 'null' logs
+  When the adaptor is started with &quot;valid&quot; input        # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+12:34:18.137 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'stopped' not found in 'null' logs
+  And DB connection drops                               # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.dbConnectionDrops()
+12:35:18.146 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'stopped' not found in 'null' logs
+  Then the adaptor should retry and shutdown gracefully # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShouldRetryAndShutdownGracefully()
+      java.lang.NullPointerException
+
+12:35:18.158 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+
+@adaptor
+Scenario: Disk full condition                    # src/test/resources/features/adaptor/adaptor_nfr.feature:96
+12:36:18.171 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:36:18.171 [Test worker] ERROR com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps - Database service did not start within timeout. Skipping tests.
+  Given cabinet is running and reachable         # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.cabinetRunningAndReachable()
+12:37:18.182 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'started' not found in 'null' logs
+12:37:18.183 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Input file does not exist: singlefee_1_20250614-0008.csv.gz
+12:38:18.190 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'valid' not found in 'null' logs
+  When the adaptor is started with &quot;valid&quot; input # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorStartedWithInput(java.lang.String)
+12:38:18.191 [Test worker] ERROR com.pelatro.nfr.test.suit.util.DiskUtil - Input path is null or empty, cannot simulate disk full.
+  And the disk gets full                         # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.diskGetsFull()
+12:39:18.199 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.WarmUpUtil - Timeout: 'stopped' not found in 'null' logs
+  Then the adaptor should shutdown gracefully    # com.pelatro.nfr.test.suit.adaptor.AdaptorCabinetNFRSteps.adaptorShutdownGracefully()
+12:39:18.205 [Test worker] ERROR com.pelatro.nfr.test.suit.util.adaptor.FileUtil - Config directory is not resolved from docker-compose volumes!
+</pre>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.8</a> at Oct 14, 2025, 12:39:18 PM</p>
+</div>
+</div>
+</body>
+</html>
