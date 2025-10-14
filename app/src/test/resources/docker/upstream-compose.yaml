@@ -1,0 +1,53 @@
+version: '3.8'
+services:
+  awsp:
+    image: mock-upstream:latest
+    container_name: awsp
+    ports:
+      - "8080:8080"
+    environment:
+      - ENV=test
+      - LOG_LEVEL=DEBUG
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+    networks:
+      - upstream-network
+
+  in-stub:
+    image: mock-internal-stub:latest
+    container_name: in-stub
+    ports:
+      - "8081:8081"
+    environment:
+      - ENV=test
+    networks:
+      - upstream-network
+
+  crm-stub:
+    image: mock-crm-stub:latest
+    container_name: crm-stub
+    ports:
+      - "8082:8082"
+    environment:
+      - ENV=test
+    networks:
+      - upstream-network
+
+  awcc-upstream:
+    image: mock-upstream-service:latest
+    container_name: awcc-upstream
+    ports:
+      - "9090:9090"
+    environment:
+      - ENV=test
+      - LOG_LEVEL=DEBUG
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+    networks:
+      - upstream-network
+
+networks:
+  upstream-network:
+    driver: bridge

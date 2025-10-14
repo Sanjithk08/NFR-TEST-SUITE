@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="3,060.864" tests="17" skipped="0" failures="0" errors="0">
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle invalid null request" time="180.418">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+When I send a null request..................................................passed
+Then the system should log "Error while handling: null".....................passed
+And the system should throw NullPointerException............................passed
+And continue processing next valid requests.................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Reject huge payload requests" time="180.012">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+When I send a request with payload size exceeding limit.....................passed
+Then the system should log "Payload size exceeds limit".....................passed
+And continue processing next valid requests.................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle internal endpoint unavailability" time="180.011">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given the internal endpoint "in-stub" is not available......................passed
+When I send a valid request.................................................passed
+Then the system should return "503 Service Unavailable" response............passed
+And log "Internal endpoint unavailable".....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle external endpoint unavailability" time="180.006">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given the external endpoint "crm-stub" is not available.....................passed
+When I send a valid request.................................................passed
+Then the system should return "503 Service Unavailable" response............passed
+And log "CRM endpoint unavailable"..........................................passed
+And specify which endpoint has the problem..................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle unexpected internal response format" time="180.006">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given the internal endpoint returns malformed response......................passed
+When I send a valid request.................................................passed
+Then the system should reject the request...................................passed
+And log "Invalid response format from internal endpoint"....................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle unexpected external response format" time="180.006">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given the external endpoint returns malformed response......................passed
+When I send a valid request.................................................passed
+Then the system should reject the request...................................passed
+And log "Invalid response format from CRM endpoint".........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle oversized response from endpoints" time="180.005">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given an endpoint returns response exceeding size limit.....................passed
+When I send a valid request.................................................passed
+Then the system should reject the request...................................passed
+And log "Response size exceeds limit".......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle database connection failure during cache initialization" time="180.019">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given database is unavailable during startup................................passed
+When upstream service starts................................................passed
+Then it should retry connection 3 times.....................................passed
+And shutdown gracefully if connection fails.................................passed
+And log "database connection retries exhausted".............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle database connection failure during transaction" time="180.01">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given database becomes unavailable during operation.........................passed
+When processing a transaction...............................................passed
+Then it should retry connection 3 times.....................................passed
+And shutdown gracefully if connection fails.................................passed
+And log "initiating graceful shutdown"......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle invalid configuration at startup" time="180.016">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given configuration file has missing required fields........................passed
+When upstream service starts................................................passed
+Then it should not start....................................................passed
+And display descriptive error about missing fields..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle invalid configuration update at runtime" time="180.013">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given an invalid configuration update is received...........................passed
+When processing the update..................................................passed
+Then it should fallback to previous valid configuration.....................passed
+And continue processing.....................................................passed
+And log "reverting to previous configuration"...............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Maintain stable connection pool under load" time="180.011">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+When processing 100 consecutive requests....................................passed
+Then the number of open connections should not increase continuously........passed
+And should remain below 20 connections......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle missing configured paths" time="180.023">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given required directories do not exist.....................................passed
+When upstream service starts................................................passed
+Then it should create missing directories...................................passed
+And continue processing.....................................................passed
+And log "created missing directory".........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle disk full for debug records" time="180.023">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given disk is full..........................................................passed
+When writing debug record...................................................passed
+Then it should log "No space left on device"................................passed
+And continue processing.....................................................passed
+And skip the debug record...................................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle disk full for reward records" time="180.014">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given disk is full..........................................................passed
+When writing reward record..................................................passed
+Then it should log "No space left on device"................................passed
+And initiate graceful shutdown..............................................passed
+And log "initiating shutdown due to disk full"..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Recover after endpoint becomes available" time="180.01">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given endpoint was unavailable..............................................passed
+And later becomes available.................................................passed
+When sending requests during downtime.......................................passed
+Then it should reject requests with "503 Service Unavailable"...............passed
+And when endpoint is available It should process new requests normally......passed
+]]></system-out>
+</testcase>
+<testcase classname="Upstream Service Non-Functional Requirements" name="Handle external system unavailability" time="180.006">
+<system-out><![CDATA[
+Given upstream service is running with valid configuration..................passed
+And database service is available...........................................passed
+And mock-server is available for external endpoint simulation...............passed
+Given external system is not responding.....................................passed
+When sending requests.......................................................passed
+Then it should log "Connection refused".....................................passed
+And continue processing next requests.......................................passed
+]]></system-out>
+</testcase>
+</testsuite>

@@ -115,6 +115,7 @@ public class Constants {
 
     public enum UpstreamServiceType {
         UPSTREAM("awcc-upstream", "Upstream service started", "Upstream service stopped"),
+        AWSP("awsp", "AWSP service started", "AWSP service stopped"),
         IN_STUB("in-stub", "IN Stub ready", "IN Stub stopped"),
         CRM_STUB("crm-stub", "CRM Stub ready", "CRM Stub stopped");
 
