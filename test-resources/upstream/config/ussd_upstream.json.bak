@@ -1,0 +1,11 @@
+{
+  "service": "upstream",
+  "version": "1.0",
+  "enabled": true,
+  "endpoints": {
+    "internal": "http://in-stub:8080",
+    "crm": "http://crm-stub:8080"
+  },
+  "timeout": 30,
+  "retries": 3
+}
