@@ -129,11 +129,31 @@ public class Constants {
         }
 
         public static UpstreamServiceType detect(String serviceName) {
+            if (serviceName == null) {
+                throw new IllegalArgumentException("Service name cannot be null");
+            }
+            
+            // Handle aliases and exact matches
+            String normalized = serviceName.toLowerCase();
+            
+            // Check for exact matches first
             for (UpstreamServiceType type : values()) {
                 if (type.serviceName.equalsIgnoreCase(serviceName)) {
                     return type;
                 }
             }
+            
+            // Check for aliases
+            if (normalized.equals("awsp") || normalized.contains("upstream")) {
+                return UPSTREAM;
+            }
+            if (normalized.contains("in-stub") || normalized.equals("in-stub")) {
+                return IN_STUB;
+            }
+            if (normalized.contains("crm-stub") || normalized.equals("crm-stub")) {
+                return CRM_STUB;
+            }
+            
             throw new IllegalArgumentException("Unknown upstream service: " + serviceName);
         }
 

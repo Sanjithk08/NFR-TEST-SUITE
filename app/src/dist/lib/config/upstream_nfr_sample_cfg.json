@@ -2,18 +2,18 @@
   "services": {
     "upstream": {
       "compose_files": {
-        "valid": "/home/pelatro/sites/docker/stream/up/upstream-compose.yaml",
-        "invalid": "/home/pelatro/sites/docker/stream/up/upstream-compose-invalid.yaml"
+        "valid": "/workspace/test-resources/upstream/compose/upstream-compose.yaml",
+        "invalid": "/workspace/test-resources/upstream/compose/upstream-compose-invalid.yaml"
       }
     },
     "inStub": {
       "compose_files": {
-        "valid": "/home/pelatro/sites/docker/stream/up/upstream-compose.yaml"
+        "valid": "/workspace/test-resources/upstream/compose/upstream-compose.yaml"
       }
     },
     "crmStub": {
       "compose_files": {
-        "valid": "/home/pelatro/sites/docker/stream/up/upstream-compose.yaml"
+        "valid": "/workspace/test-resources/upstream/compose/upstream-compose.yaml"
       }
     }
   },
@@ -21,9 +21,9 @@
     "period": 60,
     "count": 1
   },
-  "input-path": "/home/pelatro/sites/awcc/data/upstream/input",
-  "config_dir": "/home/pelatro/sites/docker/stream/up/app/src/dist/lib/config/dev",
-  "logs_dir": "/home/pelatro/sites/docker/stream/up/logs",
+  "input-path": "/workspace/test-resources/upstream/input",
+  "config_dir": "/workspace/test-resources/upstream/config",
+  "logs_dir": "/workspace/test-resources/upstream/logs",
   "request_scripts": {
     "valid": "ussd.sh",
     "invalid": "bad_ussd.sh",

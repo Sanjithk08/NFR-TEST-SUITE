@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  awsp:
+    image: alpine:latest
+    container_name: awcc-upstream
+    command: sh -c "echo 'Upstream service started' && tail -f /dev/null"
+    volumes:
+      - /workspace/test-resources/upstream/config:/app/config
+      - /workspace/test-resources/upstream/logs:/app/logs
+    environment:
+      - SERVICE_NAME=upstream
+      - LOG_LEVEL=INFO
+    networks:
+      - upstream-network
+
+  in-stub:
+    image: alpine:latest
+    container_name: in-stub
+    command: sh -c "echo 'IN Stub ready' && tail -f /dev/null"
+    environment:
+      - SERVICE_NAME=in-stub
+    networks:
+      - upstream-network
+
+  crm-stub:
+    image: alpine:latest
+    container_name: crm-stub
+    command: sh -c "echo 'CRM Stub ready' && tail -f /dev/null"
+    environment:
+      - SERVICE_NAME=crm-stub
+    networks:
+      - upstream-network
+
+networks:
+  upstream-network:
+    driver: bridge

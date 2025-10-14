@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - Class Upstream Service Non-Functional Requirements</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>Class Upstream Service Non-Functional Requirements</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/default-package.html">default-package</a> &gt; Upstream Service Non-Functional Requirements</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">17</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">0.715s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Tests</a>
+</li>
+<li>
+<a href="#tab1">Standard output</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">Handle database connection failure during cache initialization</td>
+<td class="success">0.010s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Handle database connection failure during transaction</td>
+<td class="success">0.010s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Handle disk full for debug records</td>
+<td class="success">0.009s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Handle disk full for reward records</td>
+<td class="success">0.008s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Handle external endpoint unavailability</td>
+<td class="success">0.011s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Handle external system unavailability</td>
+<td class="success">0.007s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Handle internal endpoint unavailability</td>
+<td class="success">0.012s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Handle invalid configuration at startup</td>
+<td class="success">0.013s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Handle invalid configuration update at runtime</td>
+<td class="success">0.006s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Handle invalid null request</td>
+<td class="success">0.404s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Handle missing configured paths</td>
+<td class="success">0.009s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Handle oversized response from endpoints</td>
+<td class="success">0.008s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Handle unexpected external response format</td>
+<td class="success">0.007s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Handle unexpected internal response format</td>
+<td class="success">0.009s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Maintain stable connection pool under load</td>
+<td class="success">0.171s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Recover after endpoint becomes available</td>
+<td class="success">0.008s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Reject huge payload requests</td>
+<td class="success">0.013s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+<div id="tab1" class="tab">
+<h2>Standard output</h2>
+<span class="code">
+<pre>
+@upstream @error_handling @smoke
+Scenario: Handle invalid null request                           # src/test/resources/features/upstream/upstream_nfr.feature:10
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  When I send a null request                                    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendNullRequest()
+  Then the system should log &quot;Error while handling: null&quot;       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theSystemShouldLog(java.lang.String)
+  And the system should throw NullPointerException              # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.systemThrowsNPE()
+  And continue processing next valid requests                   # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.continueProcessingNextValidRequests()
+
+@upstream @error_handling
+Scenario: Reject huge payload requests                          # src/test/resources/features/upstream/upstream_nfr.feature:17
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  When I send a request with payload size exceeding limit       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendRequestWithPayloadSizeExceedingLimit()
+  Then the system should log &quot;Payload size exceeds limit&quot;       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theSystemShouldLog(java.lang.String)
+  And continue processing next valid requests                   # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.continueProcessingNextValidRequests()
+
+@upstream @endpoint_failure @smoke
+Scenario: Handle internal endpoint unavailability                  # src/test/resources/features/upstream/upstream_nfr.feature:23
+  Given upstream service is running with valid configuration       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                                # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given the internal endpoint &quot;in-stub&quot; is not available           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.stopEndpoint(java.lang.String)
+  When I send a valid request                                      # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendValidRequest()
+  Then the system should return &quot;503 Service Unavailable&quot; response # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyResponse(java.lang.String)
+  And log &quot;Internal endpoint unavailable&quot;                          # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.logMessage(java.lang.String)
+
+@upstream @endpoint_failure
+Scenario: Handle external endpoint unavailability                  # src/test/resources/features/upstream/upstream_nfr.feature:30
+  Given upstream service is running with valid configuration       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                                # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given the external endpoint &quot;crm-stub&quot; is not available          # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theExternalEndpointIsNotAvailable(java.lang.String)
+  When I send a valid request                                      # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendValidRequest()
+  Then the system should return &quot;503 Service Unavailable&quot; response # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyResponse(java.lang.String)
+  And log &quot;CRM endpoint unavailable&quot;                               # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.logMessage(java.lang.String)
+  And specify which endpoint has the problem                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyEndpointSpecified()
+
+@upstream @response_validation
+Scenario: Handle unexpected internal response format            # src/test/resources/features/upstream/upstream_nfr.feature:38
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given the internal endpoint returns malformed response        # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.configureMalformedInternalResponse()
+  When I send a valid request                                   # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendValidRequest()
+  Then the system should reject the request                     # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theSystemShouldRejectTheRequest()
+  And log &quot;Invalid response format from internal endpoint&quot;      # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.logMessage(java.lang.String)
+
+@upstream @response_validation
+Scenario: Handle unexpected external response format            # src/test/resources/features/upstream/upstream_nfr.feature:45
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given the external endpoint returns malformed response        # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.configureMalformedExternalResponse()
+  When I send a valid request                                   # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendValidRequest()
+  Then the system should reject the request                     # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theSystemShouldRejectTheRequest()
+  And log &quot;Invalid response format from CRM endpoint&quot;           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.logMessage(java.lang.String)
+
+@upstream @response_validation
+Scenario: Handle oversized response from endpoints              # src/test/resources/features/upstream/upstream_nfr.feature:52
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given an endpoint returns response exceeding size limit       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.configureOversizedResponse()
+  When I send a valid request                                   # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendValidRequest()
+  Then the system should reject the request                     # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theSystemShouldRejectTheRequest()
+  And log &quot;Response size exceeds limit&quot;                         # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.logMessage(java.lang.String)
+
+@upstream @database @smoke
+Scenario: Handle database connection failure during cache initialization # src/test/resources/features/upstream/upstream_nfr.feature:59
+  Given upstream service is running with valid configuration             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                                      # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation          # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given database is unavailable during startup                           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.simulateDbStartupFailure()
+  When upstream service starts                                           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.startUpstreamService()
+  Then it should retry connection 3 times                                # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyConnectionRetries(int)
+  And shutdown gracefully if connection fails                            # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyGracefulShutdown()
+  And log &quot;database connection retries exhausted&quot;                        # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.logMessage(java.lang.String)
+
+@upstream @database
+Scenario: Handle database connection failure during transaction # src/test/resources/features/upstream/upstream_nfr.feature:67
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given database becomes unavailable during operation           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseBecomesUnavailableDuringOperation()
+  When processing a transaction                                 # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.processingATransaction()
+  Then it should retry connection 3 times                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyConnectionRetries(int)
+  And shutdown gracefully if connection fails                   # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.verifyGracefulShutdown()
+  And log &quot;initiating graceful shutdown&quot;                        # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.logMessage(java.lang.String)
+
+@upstream @configuration @smoke
+Scenario: Handle invalid configuration at startup               # src/test/resources/features/upstream/upstream_nfr.feature:75
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given configuration file has missing required fields          # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.configurationFileHasMissingRequiredFields()
+  When upstream service starts                                  # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.startUpstreamService()
+  Then it should not start                                      # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldNotStart()
+  And display descriptive error about missing fields            # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.displayDescriptiveErrorAboutMissingFields()
+
+@upstream @configuration
+Scenario: Handle invalid configuration update at runtime        # src/test/resources/features/upstream/upstream_nfr.feature:82
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given an invalid configuration update is received             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.anInvalidConfigurationUpdateIsReceived()
+  When processing the update                                    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.processingTheUpdate()
+  Then it should fallback to previous valid configuration       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldFallbackToPreviousValidConfiguration()
+  And continue processing                                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.continueProcessing()
+  And log &quot;reverting to previous configuration&quot;                 # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.logMessage(java.lang.String)
+
+@upstream @connection_management
+Scenario: Maintain stable connection pool under load                   # src/test/resources/features/upstream/upstream_nfr.feature:90
+  Given upstream service is running with valid configuration           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                                    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation        # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  When processing 100 consecutive requests                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.processingConsecutiveRequests(int)
+  Then the number of open connections should not increase continuously # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.theNumberOfOpenConnectionsShouldNotIncreaseContinuously()
+  And should remain below 20 connections                               # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.shouldRemainBelowConnections(int)
+
+@upstream @resource_management
+Scenario: Handle missing configured paths                       # src/test/resources/features/upstream/upstream_nfr.feature:96
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given required directories do not exist                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.requiredDirectoriesDoNotExist()
+  When upstream service starts                                  # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.startUpstreamService()
+  Then it should create missing directories                     # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldCreateMissingDirectories()
+  And continue processing                                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.continueProcessing()
+  And log &quot;created missing directory&quot;                           # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.logMessage(java.lang.String)
+
+@upstream @disk_failure @smoke
+Scenario: Handle disk full for debug records                    # src/test/resources/features/upstream/upstream_nfr.feature:104
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given disk is full                                            # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.diskIsFull()
+  When writing debug record                                     # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.writingDebugRecord()
+  Then it should log &quot;No space left on device&quot;                  # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldLog(java.lang.String)
+  And continue processing                                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.continueProcessing()
+  And skip the debug record                                     # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.skipTheDebugRecord()
+
+@upstream @disk_failure
+Scenario: Handle disk full for reward records                   # src/test/resources/features/upstream/upstream_nfr.feature:112
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given disk is full                                            # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.diskIsFull()
+  When writing reward record                                    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.writingRewardRecord()
+  Then it should log &quot;No space left on device&quot;                  # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldLog(java.lang.String)
+  And initiate graceful shutdown                                # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.initiateGracefulShutdown()
+  And log &quot;initiating shutdown due to disk full&quot;                # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.logMessage(java.lang.String)
+
+@upstream @recovery @smoke
+Scenario: Recover after endpoint becomes available                       # src/test/resources/features/upstream/upstream_nfr.feature:120
+  Given upstream service is running with valid configuration             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                                      # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation          # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given endpoint was unavailable                                         # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.endpointWasUnavailable()
+  And later becomes available                                            # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.laterBecomesAvailable()
+  When sending requests during downtime                                  # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendingRequestsDuringDowntime()
+  Then it should reject requests with &quot;503 Service Unavailable&quot;          # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldRejectRequestsWith(java.lang.String)
+  And when endpoint is available It should process new requests normally # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.whenEndpointIsAvailableItShouldProcessNewRequestsNormally()
+
+@upstream @external_system
+Scenario: Handle external system unavailability                 # src/test/resources/features/upstream/upstream_nfr.feature:128
+  Given upstream service is running with valid configuration    # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.upstreamRunning()
+  And database service is available                             # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.databaseServiceAvailable()
+  And mock-server is available for external endpoint simulation # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.mockServerAvailable()
+  Given external system is not responding                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.externalSystemIsNotResponding()
+  When sending requests                                         # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.sendingRequests()
+  Then it should log &quot;Connection refused&quot;                       # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.itShouldLog(java.lang.String)
+  And continue processing next requests                         # com.pelatro.nfr.test.suit.upstream.UpstreamNFRSteps.continueProcessingNextRequests()
+</pre>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.5</a> at Oct 14, 2025, 11:51:16 AM</p>
+</div>
+</div>
+</body>
+</html>
