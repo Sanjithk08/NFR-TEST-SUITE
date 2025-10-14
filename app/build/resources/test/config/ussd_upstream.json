@@ -1,0 +1,19 @@
+{
+  "service": {
+    "name": "upstream-service",
+    "version": "1.0.0"
+  },
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "name": "testdb"
+  },
+  "endpoints": {
+    "internal": "http://in-stub:80",
+    "external": "http://crm-stub:80"
+  },
+  "limits": {
+    "maxPayloadSize": 1048576,
+    "maxResponseSize": 1048576
+  }
+}
