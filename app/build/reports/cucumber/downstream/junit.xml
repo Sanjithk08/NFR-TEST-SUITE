@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="1.041" tests="12" skipped="0" failures="2" errors="0">
+<testcase classname="Downstream NFR" name="Bad data suddenly arrives (Files)" time="0.557">
+<failure type="java.lang.IllegalStateException" message="Mandatory downstream input directory not found in docker-compose files.">
+<![CDATA[java.lang.IllegalStateException: Mandatory downstream input directory not found in docker-compose files.
+	at com.pelatro.nfr.test.suit.docker.DownstreamDockerComposeParser.validateMandatoryDirs(DownstreamDockerComposeParser.java:142)
+	at com.pelatro.nfr.test.suit.docker.DownstreamDockerComposeParser.enrichConfigWithCompose(DownstreamDockerComposeParser.java:52)
+	at com.pelatro.nfr.test.suit.config.GlobalConfig.getConfig(GlobalConfig.java:29)
+	at com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.beforeScenario(DownstreamNFESteps.java:31)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the downstream service is running.....................................skipped
+When bad data arrives via files.............................................skipped
+Then the downstream should reject the invalid record........................skipped
+And the downstream should continue processing other files...................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Downstream NFR" name="Invalid configuration at startup" time="0.053">
+<failure type="java.lang.NullPointerException" message="Cannot invoke &quot;java.lang.CharSequence.toString()&quot; because &quot;s&quot; is null">
+<![CDATA[java.lang.NullPointerException: Cannot invoke "java.lang.CharSequence.toString()" because "s" is null
+	at java.base/java.lang.String.contains(String.java:2981)
+	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+	at com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamRefusesToStart(DownstreamNFESteps.java:216)
+	at ✽.the downstream should refuse to start(file:///workspace/app/src/test/resources/features/downstream/downstream_nfr.feature:13)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the downstream has an invalid configuration at startup................passed
+When the downstream service starts..........................................passed
+Then the downstream should refuse to start..................................failed
+And the logs should contain "configuration error"...........................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Downstream NFR" name="Invalid configuration updates at runtime" time="0.031">
+<system-out><![CDATA[
+Given the downstream service is running.....................................passed
+When an invalid configuration is applied at runtime.........................passed
+Then the downstream should ignore the invalid configuration.................passed
+And the logs should indicate the error......................................passed
+And the downstream should continue processing with the old configuration....passed
+]]></system-out>
+</testcase>
+<testcase classname="Downstream NFR" name="DB connection is lost" time="0.025">
+<system-out><![CDATA[
+Given the downstream service is running with DB access required.............passed
+When the DB connection drops................................................passed
+Then the downstream should retry for a configured period....................passed
+And eventually shutdown gracefully with appropriate logs....................passed
+]]></system-out>
+</testcase>
+<testcase classname="Downstream NFR" name="Disk full issues" time="0.024">
+<system-out><![CDATA[
+Given the downstream service is running.....................................passed
+When the disk becomes full..................................................passed
+Then shutdown gracefully with appropriate logs..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Downstream NFR" name="Unable to read a file in the middle of valid files" time="0.019">
+<system-out><![CDATA[
+Given the downstream service is processing valid files......................passed
+When an unreadable file is encountered......................................passed
+Then the downstream should log the invalid file.............................passed
+And continue processing other files.........................................passed
+And move the invalid file to the rejected folder............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Downstream NFR" name="Unable to read a non-writable file in the middle of valid files" time="0.031">
+<system-out><![CDATA[
+Given the downstream service is processing valid files......................passed
+When a non-writable file is encountered.....................................passed
+Then the downstream should not crash or loop indefinitely...................passed
+And it should log the issue and continue with other files...................passed
+]]></system-out>
+</testcase>
+<testcase classname="Downstream NFR" name="No. of open connections should not increase abnormally" time="0.018">
+<system-out><![CDATA[
+Given the downstream service is running.....................................passed
+When continuous processing occurs...........................................passed
+Then the number of open connections should remain stable....................passed
+]]></system-out>
+</testcase>
+<testcase classname="Downstream NFR" name="Not able to connect to external endpoint" time="0.019">
+<system-out><![CDATA[
+Given the downstream service is processing records for an external endpoint.passed
+When the external endpoint is unreachable...................................passed
+Then the downstream should skip records for that endpoint...................passed
+And continue processing other record types..................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Downstream NFR" name="Configured paths are not present" time="0.022">
+<system-out><![CDATA[
+Given the configured paths are missing......................................passed
+When the downstream service starts..........................................passed
+Then the downstream should create the missing directories...................passed
+And continue processing normally............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Downstream NFR" name="External endpoint becomes unavailable in the middle of processing" time="0.012">
+<system-out><![CDATA[
+Given the downstream service is processing records for an external endpoint.passed
+When the external endpoint goes down mid-processing.........................passed
+Then the downstream should skip records for that endpoint...................passed
+And continue processing other record types..................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Downstream NFR" name="Availability of external endpoint after some time" time="0.009">
+<system-out><![CDATA[
+Given the downstream service is processing records for an external endpoint.passed
+And the external endpoint is initially down.................................passed
+When the external endpoint becomes available later..........................passed
+Then the downstream should resume processing records for that endpoint......passed
+]]></system-out>
+</testcase>
+</testsuite>

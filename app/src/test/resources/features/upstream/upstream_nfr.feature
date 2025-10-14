@@ -122,7 +122,7 @@ Feature: Upstream Service Non-Functional Requirements
     And later becomes available
     When sending requests during downtime
     Then it should reject requests with "503 Service Unavailable"
-    And when endpoint is available It should process new requests normally
+    And and when endpoint is available It should process new requests normally
 
   @external_system
   Scenario: Handle external system unavailability

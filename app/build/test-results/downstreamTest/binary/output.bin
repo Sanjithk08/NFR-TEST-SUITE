@@ -1,0 +1,147 @@
+
+@downstream
+~Scenario: Bad data suddenly arrives (Files)                 # src/test/resources/features/downstream/downstream_nfr.feature:4
+™11:43:17.032 [Test worker] ERROR com.pelatro.nfr.test.suit.docker.DownstreamDockerComposeParser - Mandatory downstream input directory not found in docker-compose files.
+o      java.lang.IllegalStateException: Mandatory downstream input directory not found in docker-compose files.
+Å	at com.pelatro.nfr.test.suit.docker.DownstreamDockerComposeParser.validateMandatoryDirs(DownstreamDockerComposeParser.java:142)
+Ç	at com.pelatro.nfr.test.suit.docker.DownstreamDockerComposeParser.enrichConfigWithCompose(DownstreamDockerComposeParser.java:52)
+R	at com.pelatro.nfr.test.suit.config.GlobalConfig.getConfig(GlobalConfig.java:29)
+g	at com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.beforeScenario(DownstreamNFESteps.java:31)
+
+ë  Given the downstream service is running                   # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamServiceRunning()
+è  When bad data arrives via files                           # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.badDataArrivesViaFiles()
+ó  Then the downstream should reject the invalid record      # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamRejectsInvalidRecord()
+ñ  And the downstream should continue processing other files # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamContinuesProcessing()
+
+@downstream
+ÇScenario: Invalid configuration at startup                     # src/test/resources/features/downstream/downstream_nfr.feature:10
+è11:43:17.111 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Config directory is null in downstream config.
+â11:43:17.111 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - sample_cfg.json not found to invalidate!
+ü  Given the downstream has an invalid configuration at startup # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamHasInvalidConfigAtStartup()
+å  When the downstream service starts                           # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamStarts()
+î  Then the downstream should refuse to start                   # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamRefusesToStart()
+l      java.lang.NullPointerException: Cannot invoke "java.lang.CharSequence.toString()" because "s" is null
+:	at java.base/java.lang.String.contains(String.java:2981)
+T	at com.pelatro.nfr.test.suit.docker.DockerManager.isRunning(DockerManager.java:40)
+r	at com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamRefusesToStart(DownstreamNFESteps.java:216)
+Ü	at ‚úΩ.the downstream should refuse to start(file:///workspace/app/src/test/resources/features/downstream/downstream_nfr.feature:13)
+
+ù  And the logs should contain "configuration error"            # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.logsShouldContain(java.lang.String)
+è11:43:17.132 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Config directory is null in downstream config.
+
+@downstream
+éScenario: Invalid configuration updates at runtime                         # src/test/resources/features/downstream/downstream_nfr.feature:16
+†  Given the downstream service is running                                  # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamServiceRunning()
+è11:43:17.158 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Config directory is null in downstream config.
+â11:43:17.158 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - sample_cfg.json not found to invalidate!
+£  When an invalid configuration is applied at runtime                      # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.invalidConfigAppliedRuntime()
+¢11:43:17.159 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+¶  Then the downstream should ignore the invalid configuration              # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamIgnoresInvalidConfig()
+Å11:43:17.166 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - FAIL: Expected log 'error' NOT found.
+ü  And the logs should indicate the error                                   # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.logsShouldIndicateError()
+¢11:43:17.166 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+®  And the downstream should continue processing with the old configuration # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamContinuesWithOldConfig()
+è11:43:17.181 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Config directory is null in downstream config.
+
+@downstream
+ÖScenario: DB connection is lost                                   # src/test/resources/features/downstream/downstream_nfr.feature:23
+è  Given the downstream service is running with DB access required # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamWithDB()
+ê  When the DB connection drops                                    # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.dbConnectionDrops()
+¢11:43:17.206 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+ô  Then the downstream should retry for a configured period        # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamRetriesForPeriod()
+£11:43:17.207 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream stopped: missing compose file or service name.
+õ  And eventually shutdown gracefully with appropriate logs        # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamShutdownGracefully()
+è11:43:17.210 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Config directory is null in downstream config.
+
+@downstream
+tScenario: Disk full issues                       # src/test/resources/features/downstream/downstream_nfr.feature:29
+Ü  Given the downstream service is running        # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamServiceRunning()
+ß11:43:17.240 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot simulate disk full: missing compose file, service name or input dir.
+}  When the disk becomes full                     # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.diskBecomesFull()
+£11:43:17.240 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream stopped: missing compose file or service name.
+å  Then shutdown gracefully with appropriate logs # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamOrShutdownGracefully()
+è11:43:17.243 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Config directory is null in downstream config.
+
+@downstream
+ÄScenario: Unable to read a file in the middle of valid files # src/test/resources/features/downstream/downstream_nfr.feature:34
+ò  Given the downstream service is processing valid files     # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamProcessingValidFiles()
+ò11:43:17.258 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Input directory is null, cannot create unreadable file.
+ì  When an unreadable file is encountered                     # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.unreadableFileEncountered()
+¢11:43:17.261 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+ì  Then the downstream should log the invalid file            # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamLogsInvalidFile()
+¢11:43:17.262 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+ñ  And continue processing other files                        # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.continueProcessingOtherFiles()
+Å11:43:17.264 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Rejected directory path is null.
+ô  And move the invalid file to the rejected folder           # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.moveInvalidFileToRejectedFolder()
+è11:43:17.267 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Config directory is null in downstream config.
+
+@downstream
+çScenario: Unable to read a non-writable file in the middle of valid files # src/test/resources/features/downstream/downstream_nfr.feature:41
+•  Given the downstream service is processing valid files                  # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamProcessingValidFiles()
+ö11:43:17.281 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Input directory is null, cannot create non-writable file.
+°  When a non-writable file is encountered                                 # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.nonWritableFileEncountered()
+¢11:43:17.282 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+ü  Then the downstream should not crash or loop indefinitely               # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamNotCrashOrLoop()
+ç11:43:17.291 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - FAIL: Expected log 'file access error' NOT found.
+¢11:43:17.291 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+ö  And it should log the issue and continue with other files               # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.logIssueAndContinue()
+è11:43:17.301 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Config directory is null in downstream config.
+	
+	@downstream
+	ÑScenario: No. of open connections should not increase abnormally # src/test/resources/features/downstream/downstream_nfr.feature:47
+	ñ  Given the downstream service is running                        # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamServiceRunning()
+	ò  When continuous processing occurs                              # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.continuousProcessingOccurs()
+	¢11:43:17.314 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+	ì  Then the number of open connections should remain stable       # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.openConnectionsStable()
+	è11:43:17.323 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Config directory is null in downstream config.
+
+
+
+@downstream
+
+ëScenario: Not able to connect to external endpoint                            # src/test/resources/features/downstream/downstream_nfr.feature:52
+
+Ø  Given the downstream service is processing records for an external endpoint # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamProcessingExternalEndpoint()
+
+¶  When the external endpoint is unreachable                                   # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.externalEndpointUnreachable()
+
+¢11:43:17.336 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+
+¨  Then the downstream should skip records for that endpoint                   # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamSkipsRecordsForEndpoint()
+
+¢11:43:17.336 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+
+≠  And continue processing other record types                                  # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.continueProcessingOtherRecordTypes()
+
+è11:43:17.347 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Config directory is null in downstream config.
+
+@downstream
+Scenario: Configured paths are not present                  # src/test/resources/features/downstream/downstream_nfr.feature:58
+è  Given the configured paths are missing                    # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.configuredPathsMissing()
+â  When the downstream service starts                        # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamStarts()
+ë11:43:17.368 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Directory path is null, cannot verify existence.
+ë11:43:17.368 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Directory path is null, cannot verify existence.
+ë11:43:17.368 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Directory path is null, cannot verify existence.
+ú  Then the downstream should create the missing directories # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamCreatesMissingDirectories()
+¢11:43:17.370 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+ì  And continue processing normally                          # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.continueProcessingNormally()
+è11:43:17.372 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Config directory is null in downstream config.
+
+@downstream
+ëScenario: External endpoint becomes unavailable in the middle of processing   # src/test/resources/features/downstream/downstream_nfr.feature:64
+Ø  Given the downstream service is processing records for an external endpoint # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamProcessingExternalEndpoint()
+∞  When the external endpoint goes down mid-processing                         # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.externalEndpointGoesDownMidProcessing()
+¢11:43:17.384 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+¨  Then the downstream should skip records for that endpoint                   # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamSkipsRecordsForEndpoint()
+¢11:43:17.384 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+≠  And continue processing other record types                                  # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.continueProcessingOtherRecordTypes()
+è11:43:17.387 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Config directory is null in downstream config.
+
+@downstream
+ëScenario: Availability of external endpoint after some time                   # src/test/resources/features/downstream/downstream_nfr.feature:70
+Ø  Given the downstream service is processing records for an external endpoint # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamProcessingExternalEndpoint()
+®  And the external endpoint is initially down                                 # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.externalEndpointInitiallyDown()
+∞  When the external endpoint becomes available later                          # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.externalEndpointBecomesAvailableLater()
+¢11:43:17.397 [Test worker] ERROR com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps - Cannot verify downstream status: missing compose file or service name.
+¶  Then the downstream should resume processing records for that endpoint      # com.pelatro.nfr.test.suit.downstream.DownstreamNFESteps.downstreamResumesProcessing()
+è11:43:17.400 [Test worker] ERROR com.pelatro.nfr.test.suit.util.downstream.DownstreamFileUtil - Config directory is null in downstream config.
