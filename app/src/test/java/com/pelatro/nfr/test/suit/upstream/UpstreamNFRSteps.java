@@ -67,10 +67,10 @@ public class UpstreamNFRSteps {
 
     private void startServices() {
         try {
-            docker.start(config.getServices().getUpstream().getComposeFiles().getValid(), "awsp");
+            docker.start(config.getServices().getUpstream().getComposeFiles().getValid(), "awcc-upstream");
             docker.start(config.getServices().getInStub().getComposeFiles().getValid(), "in-stub");
             docker.start(config.getServices().getCrmStub().getComposeFiles().getValid(), "crm-stub");
-            assertTrue(warmUpUtil.waitForServiceStart(config.getServices().getUpstream().getComposeFiles().getValid(), "awsp"));
+            assertTrue(warmUpUtil.waitForServiceStart(config.getServices().getUpstream().getComposeFiles().getValid(), "awcc-upstream"));
             assertTrue(warmUpUtil.waitForServiceStart(config.getServices().getInStub().getComposeFiles().getValid(), "in-stub"));
             assertTrue(warmUpUtil.waitForServiceStart(config.getServices().getCrmStub().getComposeFiles().getValid(), "crm-stub"));
             servicesStarted = true;
@@ -82,10 +82,10 @@ public class UpstreamNFRSteps {
 
     private void stopServices() {
         try {
-            docker.stop(config.getServices().getUpstream().getComposeFiles().getValid(), "awsp");
+            docker.stop(config.getServices().getUpstream().getComposeFiles().getValid(), "awcc-upstream");
             docker.stop(config.getServices().getInStub().getComposeFiles().getValid(), "in-stub");
             docker.stop(config.getServices().getCrmStub().getComposeFiles().getValid(), "crm-stub");
-            warmUpUtil.waitForServiceShutdown(config.getServices().getUpstream().getComposeFiles().getValid(), "awsp");
+            warmUpUtil.waitForServiceShutdown(config.getServices().getUpstream().getComposeFiles().getValid(), "awcc-upstream");
             warmUpUtil.waitForServiceShutdown(config.getServices().getInStub().getComposeFiles().getValid(), "in-stub");
             warmUpUtil.waitForServiceShutdown(config.getServices().getCrmStub().getComposeFiles().getValid(), "crm-stub");
             servicesStarted = false;
@@ -98,7 +98,7 @@ public class UpstreamNFRSteps {
     public void upstreamRunning() {
         if (!servicesStarted)
             startServices();
-        assertTrue(docker.isRunning(config.getServices().getUpstream().getComposeFiles().getValid(), "awsp"));
+        assertTrue(docker.isRunning(config.getServices().getUpstream().getComposeFiles().getValid(), "awcc-upstream"));
     }
 
     @Given("database is available")

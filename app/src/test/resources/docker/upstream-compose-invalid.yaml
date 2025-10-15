@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  awsp:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    environment:
+      - ENV=test
+    volumes:
+      - ./test-data:/app/data
+    # Invalid healthcheck configuration
+    healthcheck:
+      test: ["CMD", "invalid-command"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

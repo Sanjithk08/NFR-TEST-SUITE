@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  awcc-upstream:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    environment:
+      - ENV=test
+    volumes:
+      - ./test-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  in-stub:
+    image: nginx:alpine
+    ports:
+      - "8081:80"
+    environment:
+      - ENV=test
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  crm-stub:
+    image: nginx:alpine
+    ports:
+      - "8082:80"
+    environment:
+      - ENV=test
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  test-data:
